@@ -5,3 +5,4 @@ script.sh
 /__pycache__
 *w*
 *DS_Store
+target/
