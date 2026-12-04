@@ -29,12 +29,12 @@ pub fn fetch_input(day: u32) {
     println!("Fetching input for day {day}...");
     // shortcut: shells out to curl to avoid an HTTP crate dependency; swap for ureq if curl is ever missing.
     let out = Command::new("curl")
-        .args(["-sSf", "-H", &format!("Cookie: session={session}")])
+        .args(["-sS", "--fail-with-body", "-H", &format!("Cookie: session={session}")])
         .arg(format!("https://adventofcode.com/{YEAR}/day/{day}/input"))
         .output()
         .expect("failed to run curl");
     if !out.status.success() {
-        panic!("Error fetching input for day {day}: {}", String::from_utf8_lossy(&out.stderr));
+        panic!("Error fetching input for day {day}: {}{}", String::from_utf8_lossy(&out.stderr), String::from_utf8_lossy(&out.stdout).trim());
     }
     fs::write(&path, out.stdout).unwrap();
     println!("Input for day {day} saved to {}.\n", path.display());
